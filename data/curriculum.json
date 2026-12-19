@@ -1,0 +1,327 @@
+{
+ "site": {
+  "name": "Python Learning",
+  "url": "https://puneetsaini-me.github.io/alearningsite",
+  "booking_url": "",
+  "email": "puneet750@gmail.com",
+  "coffee": "https://buymeacoffee.com/puneet.saini"
+ },
+ "titles": [
+  "Introduction to Python",
+  "Variables and Assignment",
+  "Data Types",
+  "Operators",
+  "Strings",
+  "Input and Output",
+  "Week 1 Revision and Test",
+  "Conditional Statements",
+  "Loops",
+  "Lists",
+  "Tuples and Sets",
+  "Dictionaries",
+  "Nested Data Structures",
+  "Week 2 Revision and Test",
+  "Functions",
+  "Function Arguments",
+  "Scope and Lambda",
+  "List and Dictionary Comprehensions",
+  "File Handling",
+  "Exception Handling",
+  "Week 3 Revision and Test",
+  "Modules and Packages",
+  "Object-Oriented Programming",
+  "OOP Concepts",
+  "Working with JSON and CSV",
+  "Debugging and Code Quality",
+  "Useful Standard Library",
+  "Final Revision",
+  "Final Project: Expense Tracker",
+  "Final Assessment and Completion"
+ ],
+ "lessons": [
+  {
+   "day": 1,
+   "slug": "introduction-to-python",
+   "title": "Introduction to Python: print(), Comments and Basic Syntax",
+   "desc": "Learn what Python is, run your first program in the browser, and use print() and comments.",
+   "minutes": 45,
+   "obj": [
+    "Explain what Python is used for",
+    "Run code with print()",
+    "Write comments",
+    "Spot basic syntax rules"
+   ],
+   "explain": "<p>Python is a readable, general-purpose language used for web apps, data analysis, automation and AI. You do not need to install anything to start: every example on this site runs in your browser with Pyodide, a real Python interpreter compiled to WebAssembly.</p><p>A Python program is a list of instructions executed top to bottom. The simplest instruction is <code>print()</code>, which shows text on the screen. Anything after <code>#</code> is a comment: Python ignores it, so you can leave notes for humans.</p><p>Python cares about spelling, capital letters and indentation (spaces at the start of a line). <code>Print</code> and <code>print</code> are different names.</p>",
+   "syntax": "print(value)\n# this is a comment",
+   "examples": [
+    [
+     "Your first program",
+     "print('Hello, world!')"
+    ],
+    [
+     "Printing several values",
+     "print('Python', 3, True)\nprint('Line one')\nprint('Line two')"
+    ],
+    [
+     "Comments",
+     "# Calculate a price\nprice = 20  # inline comment\nprint(price * 2)"
+    ]
+   ],
+   "mistakes": [
+    "Writing <code>Print('hi')</code> with a capital P",
+    "Forgetting to close quotes or brackets",
+    "Indenting a line that should start at the left edge"
+   ],
+   "exercise": "Print your name on one line and your favourite hobby on the next. Add a comment above each line.",
+   "quiz": [
+    [
+     "Which line prints text?",
+     [
+      "echo('hi')",
+      "print('hi')",
+      "say 'hi'",
+      "Print('hi')"
+     ],
+     1,
+     "print() is the built-in function; names are case-sensitive."
+    ],
+    [
+     "What does Python do with text after #?",
+     [
+      "Runs it",
+      "Prints it",
+      "Ignores it",
+      "Raises an error"
+     ],
+     2,
+     "Comments are for people; Python skips them."
+    ],
+    [
+     "What does print(2 + 3) output?",
+     [
+      "2 + 3",
+      "5",
+      "23",
+      "Error"
+     ],
+     1,
+     "The expression is evaluated first, then printed."
+    ],
+    [
+     "Python is case-sensitive.",
+     [
+      "True",
+      "False"
+     ],
+     0,
+     "Print and print are different names."
+    ]
+   ]
+  },
+  {
+   "day": 2,
+   "slug": "variables-and-assignment",
+   "title": "Python Variables and Assignment for Beginners",
+   "desc": "Understand variables, naming rules, reassignment and multiple assignment with runnable examples.",
+   "minutes": 45,
+   "obj": [
+    "Create variables with =",
+    "Follow naming rules",
+    "Reassign values",
+    "Assign several variables at once"
+   ],
+   "explain": "<p>A variable is a name that points to a value, like a labelled box. You create one with the assignment operator <code>=</code>. The value goes on the right and the name on the left.</p><p>Names may contain letters, digits and underscores, cannot start with a digit, and cannot be Python keywords such as <code>if</code> or <code>for</code>. The convention is <code>snake_case</code>, for example <code>total_price</code>.</p><p>Variables can be reassigned at any time, and the new value replaces the old one.</p>",
+   "syntax": "name = value\na, b = 1, 2",
+   "examples": [
+    [
+     "Creating variables",
+     "name = 'Asha'\nage = 25\nprint(name, age)"
+    ],
+    [
+     "Reassignment",
+     "score = 10\nscore = score + 5\nprint(score)"
+    ],
+    [
+     "Multiple assignment",
+     "x, y, z = 1, 2, 3\na = b = 0\nprint(x, y, z, a, b)\nx, y = y, x\nprint(x, y)"
+    ]
+   ],
+   "mistakes": [
+    "Starting a name with a digit (<code>1st = 5</code>)",
+    "Using <code>==</code> instead of <code>=</code> to assign",
+    "Using a name before it is defined"
+   ],
+   "exercise": "Store the price (250) and quantity (3) of an item in variables and print the total.",
+   "quiz": [
+    [
+     "Which name is valid?",
+     [
+      "2fast",
+      "my-var",
+      "my_var",
+      "for"
+     ],
+     2,
+     "Letters, digits and underscores, not starting with a digit and not a keyword."
+    ],
+    [
+     "After x = 4; x = x + 1, what is x?",
+     [
+      "4",
+      "5",
+      "41",
+      "Error"
+     ],
+     1,
+     "The right side is evaluated with the old value, then stored."
+    ],
+    [
+     "What does a, b = 1, 2 do?",
+     [
+      "Error",
+      "Sets a=1 and b=2",
+      "Sets both to 12",
+      "Creates a tuple only"
+     ],
+     1,
+     "Multiple assignment unpacks values in order."
+    ]
+   ]
+  },
+  {
+   "day": 3,
+   "slug": "data-types",
+   "title": "Python Data Types: int, float, str, bool and type()",
+   "desc": "Learn Python's core data types, check them with type(), and convert between them.",
+   "minutes": 45,
+   "obj": [
+    "Recognise int, float, str and bool",
+    "Use type()",
+    "Convert between types"
+   ],
+   "explain": "<p>Every value has a type. The four basics are <code>int</code> (whole numbers), <code>float</code> (decimals), <code>str</code> (text) and <code>bool</code> (<code>True</code> or <code>False</code>). Use <code>type()</code> to inspect a value.</p><p>Convert with <code>int()</code>, <code>float()</code>, <code>str()</code> and <code>bool()</code>. Converting text that is not a number, like <code>int('abc')</code>, raises a ValueError.</p>",
+   "syntax": "type(value)\nint('5')  float('2.5')  str(10)  bool(0)",
+   "examples": [
+    [
+     "Checking types",
+     "print(type(7), type(3.14), type('hi'), type(True))"
+    ],
+    [
+     "Conversion",
+     "n = int('42')\nprint(n + 1)\nprint(str(n) + '1')\nprint(float(3))"
+    ],
+    [
+     "Truthiness",
+     "print(bool(0), bool(''), bool('a'), bool(5))"
+    ]
+   ],
+   "mistakes": [
+    "Adding a string and a number without converting",
+    "Expecting <code>int('3.5')</code> to work (use <code>int(float('3.5'))</code>)"
+   ],
+   "exercise": "Convert the string '19.99' to a float, add 5, and print the result and its type.",
+   "quiz": [
+    [
+     "type(3.0) is?",
+     [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     1,
+     "A number with a decimal point is a float."
+    ],
+    [
+     "What does '5' + '5' give?",
+     [
+      "10",
+      "'55'",
+      "Error",
+      "55.0"
+     ],
+     1,
+     "+ joins strings."
+    ],
+    [
+     "bool('') is?",
+     [
+      "True",
+      "False"
+     ],
+     1,
+     "Empty strings are falsy."
+    ]
+   ]
+  },
+  {
+   "day": 4,
+   "slug": "operators",
+   "title": "Python Operators: Arithmetic, Comparison and Logical",
+   "desc": "Master Python arithmetic, comparison, assignment and logical operators and operator precedence.",
+   "minutes": 45,
+   "obj": [
+    "Use arithmetic operators",
+    "Compare values",
+    "Combine conditions with and/or/not",
+    "Know precedence"
+   ],
+   "explain": "<p>Arithmetic operators: <code>+ - * / // % **</code>. Note that <code>/</code> always returns a float, <code>//</code> floors the result, <code>%</code> gives the remainder and <code>**</code> is a power.</p><p>Comparison operators (<code>== != &lt; &gt; &lt;= &gt;=</code>) return a bool. Combine bools with <code>and</code>, <code>or</code> and <code>not</code>. Assignment shortcuts such as <code>+=</code> update a variable in place.</p><p>Precedence: parentheses, then <code>**</code>, then <code>* / // %</code>, then <code>+ -</code>, then comparisons, then <code>not</code>, <code>and</code>, <code>or</code>.</p>",
+   "syntax": "a + b   a // b   a ** b\na == b   a and b\nx += 1",
+   "examples": [
+    [
+     "Arithmetic",
+     "print(7 / 2, 7 // 2, 7 % 2, 2 ** 5)"
+    ],
+    [
+     "Comparison and logic",
+     "age = 20\nprint(age >= 18 and age < 65)\nprint(not age == 20)"
+    ],
+    [
+     "Precedence",
+     "print(2 + 3 * 4)\nprint((2 + 3) * 4)\ncount = 1\ncount += 4\nprint(count)"
+    ]
+   ],
+   "mistakes": [
+    "Using <code>=</code> where <code>==</code> is needed",
+    "Forgetting that <code>/</code> returns a float"
+   ],
+   "exercise": "Given seconds = 3725, compute and print hours, minutes and seconds using // and %.",
+   "quiz": [
+    [
+     "10 // 3 equals?",
+     [
+      "3.33",
+      "3",
+      "1",
+      "4"
+     ],
+     1,
+     "// is floor division."
+    ],
+    [
+     "10 % 3 equals?",
+     [
+      "1",
+      "3",
+      "0",
+      "10"
+     ],
+     0,
+     "% returns the remainder."
+    ],
+    [
+     "What is 2 + 3 * 4?",
+     [
+      "20",
+      "14",
+      "24",
+      "9"
+     ],
+     1,
+     "Multiplication binds tighter than addition."
+    ]
+   ]
+  }
+ ]
+}
