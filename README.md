@@ -13,4 +13,4 @@ Live URL: https://puneetsaini-me.github.io/alearningsite/
 3. Every push to `main` runs `.github/workflows/deploy.yml` (Node 22), which builds and publishes `dist/`. You can also run it from the Actions tab.
 4. Google ignores `robots.txt` on a project-page URL, so submit `https://puneetsaini-me.github.io/alearningsite/sitemap.xml` in Search Console.
 
-Not done yet: Firebase login, projects page, import, input(), lessons for days 5-30, weekly tests.
+Not done yet: Firebase login, projects page, progress import, input() in the browser runner, longer weekly tests.

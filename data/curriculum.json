@@ -322,6 +322,1885 @@
      "Multiplication binds tighter than addition."
     ]
    ]
+  },
+  {
+   "day": 5,
+   "slug": "strings",
+   "title": "Python Strings: Indexing, Slicing, Methods and f-strings",
+   "desc": "Learn Python strings: indexing, slicing, string methods and f-strings, with examples you can run in your browser.",
+   "minutes": 45,
+   "obj": [
+    "Create strings",
+    "Use indexes and slices",
+    "Call string methods",
+    "Format text with f-strings"
+   ],
+   "explain": "<p>A string is text inside quotes. You can use single quotes <code>'...'</code> or double quotes <code>\"...\"</code>.</p><p>Every character has a position called an index, starting at 0. <code>s[0]</code> is the first character and <code>s[-1]</code> is the last. A slice <code>s[start:stop]</code> takes characters from start up to, but not including, stop.</p><p>Strings have built-in methods such as <code>upper()</code>, <code>strip()</code>, <code>replace()</code> and <code>split()</code>. An f-string puts values inside text: <code>f'Hi {name}'</code>.</p>",
+   "syntax": "s[start:stop]\ns.method()\nf'text {value}'",
+   "examples": [
+    [
+     "Indexing and slicing",
+     "word = 'Python'\nprint(word[0], word[-1])\nprint(word[0:3], word[2:])"
+    ],
+    [
+     "Common methods",
+     "text = '  hello world  '\nprint(text.strip().title())\nprint(text.replace('world', 'Python'))\nprint('a,b,c'.split(','))"
+    ],
+    [
+     "f-strings",
+     "name = 'Asha'\nprice = 19.5\nprint(f'{name} paid {price:.2f} dollars')"
+    ]
+   ],
+   "mistakes": [
+    "Counting positions from 1 instead of 0",
+    "Trying <code>s[0] = 'J'</code>: strings cannot be changed, create a new string instead"
+   ],
+   "exercise": "Take the text 'python is fun', print it in capital letters and print only its first word.",
+   "quiz": [
+    [
+     "'Python'[1:4] gives?",
+     [
+      "yth",
+      "Pyt",
+      "ytho",
+      "yt"
+     ],
+     0,
+     "Index 1 to 3 are y, t, h; the end index is excluded."
+    ],
+    [
+     "What does ' hi '.strip() return?",
+     [
+      "' hi '",
+      "'hi'",
+      "'h'",
+      "An error"
+     ],
+     1,
+     "strip() removes spaces at both ends."
+    ],
+    [
+     "Which line is a correct f-string?",
+     [
+      "f'Hi {name}'",
+      "'Hi {name}'",
+      "f'Hi name'",
+      "f(Hi {name})"
+     ],
+     0,
+     "Put f before the quote and values inside braces."
+    ]
+   ]
+  },
+  {
+   "day": 6,
+   "slug": "input-and-output",
+   "title": "Python Input and Output: input(), print() and Formatting",
+   "desc": "Learn how to read user input with input(), convert it to numbers, validate it and format printed output in Python.",
+   "minutes": 45,
+   "obj": [
+    "Read input with input()",
+    "Convert text to numbers",
+    "Format output",
+    "Validate simple input"
+   ],
+   "explain": "<p><code>input('question')</code> pauses the program, shows the question and returns what the user typed. It always returns a string, so convert it with <code>int()</code> or <code>float()</code> before doing maths.</p><p><code>print()</code> can take several values, and <code>sep</code> and <code>end</code> control the separator and the ending. Before converting, check the text with <code>isdigit()</code> to avoid errors.</p><p>Note: this site's browser runner cannot ask for typed input yet, so the <code>input()</code> examples are for your own computer. The runnable examples pretend the user typed a value.</p>",
+   "syntax": "name = input('Your name: ')\nage = int(input('Age: '))",
+   "examples": [
+    [
+     "Reading input (run on your computer)",
+     "name = input('Your name: ')\nprint('Hello,', name)\nage = input('Age: ')\nprint(type(age))",
+     false
+    ],
+    [
+     "Converting typed text",
+     "text = '21'  # pretend the user typed this\nage = int(text)\nprint(age + 1)"
+    ],
+    [
+     "Formatting and validation",
+     "print('a', 'b', 'c', sep='-')\nprint('no newline', end='!')\nprint()\ntext = 'abc'\nif text.isdigit():\n    print('Number')\nelse:\n    print('Please type digits only')"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting that <code>input()</code> returns text, so <code>'5' + '5'</code> gives <code>'55'</code>",
+    "Calling <code>int()</code> on text like <code>'abc'</code>, which raises a ValueError"
+   ],
+   "exercise": "Pretend the user typed '7' and '3' (as text), convert both and print their sum and product.",
+   "quiz": [
+    [
+     "What type does input() always return?",
+     [
+      "int",
+      "str",
+      "float",
+      "bool"
+     ],
+     1,
+     "input() returns text; convert it yourself."
+    ],
+    [
+     "How do you print without a new line at the end?",
+     [
+      "print(x, end='')",
+      "print(x, sep='')",
+      "print(x, new=0)",
+      "printnl(x)"
+     ],
+     0,
+     "end controls what is printed after the text."
+    ],
+    [
+     "Which check tells if text is only digits?",
+     [
+      "text.isdigit()",
+      "text.isnum()",
+      "int(text)",
+      "text.digit"
+     ],
+     0,
+     "isdigit() returns True or False."
+    ]
+   ]
+  },
+  {
+   "day": 7,
+   "slug": "week-1-revision",
+   "title": "Week 1 Revision: Python Fundamentals Review and Mini Calculator",
+   "desc": "Review Python basics from week 1: print, variables, types, operators, strings and input, then build a simple calculator.",
+   "minutes": 45,
+   "obj": [
+    "Review Days 1 to 6",
+    "Combine variables, operators and f-strings",
+    "Build a simple calculator"
+   ],
+   "explain": "<p>This week you learned: <code>print()</code> and comments (Day 1), variables (Day 2), types <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> (Day 3), operators (Day 4), strings (Day 5) and input/output (Day 6).</p><p>The mini-project is a simple calculator. It takes two numbers, calculates all four operations and prints them neatly. Try changing a and b, then rebuild it with <code>input()</code> on your computer.</p><p>Read each example, predict the output, then press Run to check.</p>",
+   "syntax": "a = 12\nb = 4\nprint(f'{a} + {b} = {a + b}')",
+   "examples": [
+    [
+     "Mini-project: Simple Calculator",
+     "a = 12\nb = 4\nprint(f'{a} + {b} = {a + b}')\nprint(f'{a} - {b} = {a - b}')\nprint(f'{a} * {b} = {a * b}')\nprint(f'{a} / {b} = {a / b:.2f}')"
+    ],
+    [
+     "Mixed revision",
+     "name = 'python'\nprint(name.upper(), len(name), name[::-1])\nprint(type(3 / 2), 7 // 2, 7 % 2, 2 ** 3)"
+    ]
+   ],
+   "mistakes": [
+    "Mixing up <code>=</code> (assign) and <code>==</code> (compare)",
+    "Forgetting to convert input text before maths"
+   ],
+   "exercise": "Extend the calculator: also print the remainder of a % b and a to the power b.",
+   "quiz": [
+    [
+     "What does print('5' + '3') show?",
+     [
+      "8",
+      "53",
+      "Error",
+      "5 3"
+     ],
+     1,
+     "+ joins strings."
+    ],
+    [
+     "Which is a valid variable name?",
+     [
+      "total_1",
+      "1_total",
+      "my total",
+      "class"
+     ],
+     0,
+     "Letters, digits, underscores; no leading digit, spaces or keywords."
+    ],
+    [
+     "What is 17 % 5?",
+     [
+      "3",
+      "2",
+      "3.4",
+      "12"
+     ],
+     1,
+     "% is the remainder."
+    ],
+    [
+     "type(10 / 2) is?",
+     [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     1,
+     "/ always gives a float."
+    ],
+    [
+     "What does 'code'[0] return?",
+     [
+      "c",
+      "o",
+      "code",
+      "Error"
+     ],
+     0,
+     "Index 0 is the first character."
+    ]
+   ]
+  },
+  {
+   "day": 8,
+   "slug": "conditionals",
+   "title": "Python Conditionals: if, elif and else Explained",
+   "desc": "Learn Python if, elif and else statements with simple examples, nested conditions and comparison expressions.",
+   "minutes": 45,
+   "obj": [
+    "Write if/elif/else",
+    "Use comparison expressions",
+    "Nest conditions"
+   ],
+   "explain": "<p>A condition is a question that is True or False. <code>if</code> runs its block only when the condition is True. <code>elif</code> (else if) checks another condition, and <code>else</code> runs when nothing above matched.</p><p>The block under each line is indented by 4 spaces and the line ends with a colon. Python checks from top to bottom and runs only the first matching branch.</p>",
+   "syntax": "if condition:\n    ...\nelif other:\n    ...\nelse:\n    ...",
+   "examples": [
+    [
+     "if / elif / else",
+     "age = 20\nif age >= 18:\n    print('Adult')\nelif age >= 13:\n    print('Teen')\nelse:\n    print('Child')"
+    ],
+    [
+     "Nested conditions",
+     "score = 82\nattendance = 90\nif score >= 40:\n    if attendance >= 75:\n        print('Pass')\n    else:\n        print('Low attendance')\nelse:\n    print('Fail')"
+    ],
+    [
+     "Comparisons",
+     "x = 15\nprint(10 < x < 20)\nname = ''\nif not name:\n    print('Name is empty')"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting the colon after the condition",
+    "Wrong indentation: the code inside needs 4 spaces"
+   ],
+   "exercise": "Print 'Even' or 'Odd' for a number stored in a variable (hint: n % 2).",
+   "quiz": [
+    [
+     "Which keyword checks a second condition?",
+     [
+      "if",
+      "elif",
+      "else",
+      "then"
+     ],
+     1,
+     "elif means else if."
+    ],
+    [
+     "What does 5 > 3 and 2 > 4 give?",
+     [
+      "True",
+      "False",
+      "Error",
+      "None"
+     ],
+     1,
+     "and needs both sides True."
+    ],
+    [
+     "After a true if branch, are later elif branches checked?",
+     [
+      "Yes, always",
+      "No, they are skipped",
+      "Only with else",
+      "Only in loops"
+     ],
+     1,
+     "Only the first matching branch runs."
+    ]
+   ]
+  },
+  {
+   "day": 9,
+   "slug": "loops",
+   "title": "Python Loops: for, while, range, break and continue",
+   "desc": "Learn Python for loops, while loops, range(), break and continue with beginner-friendly runnable examples.",
+   "minutes": 45,
+   "obj": [
+    "Repeat code with for and while",
+    "Use range()",
+    "Control loops with break and continue"
+   ],
+   "explain": "<p>A loop repeats code. A <code>for</code> loop goes through items one by one. <code>range(1, 6)</code> produces 1, 2, 3, 4, 5 (the stop value is not included).</p><p>A <code>while</code> loop repeats as long as its condition is True, so something inside must eventually make it False.</p><p><code>break</code> stops the loop immediately. <code>continue</code> skips to the next round.</p>",
+   "syntax": "for item in sequence:\n    ...\nwhile condition:\n    ...\nrange(start, stop, step)",
+   "examples": [
+    [
+     "for and range",
+     "for i in range(1, 6):\n    print(i)\nfor ch in 'abc':\n    print(ch)"
+    ],
+    [
+     "while",
+     "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint('Liftoff!')"
+    ],
+    [
+     "break and continue",
+     "for n in range(1, 10):\n    if n == 3:\n        continue\n    if n == 6:\n        break\n    print(n)"
+    ]
+   ],
+   "mistakes": [
+    "A <code>while</code> loop that never ends (press Stop)",
+    "Expecting <code>range(5)</code> to include 5; it gives 0 to 4"
+   ],
+   "exercise": "Use a loop to print the sum of numbers from 1 to 100.",
+   "quiz": [
+    [
+     "list(range(2, 5)) is?",
+     [
+      "[2, 3, 4, 5]",
+      "[2, 3, 4]",
+      "[3, 4, 5]",
+      "[2, 5]"
+     ],
+     1,
+     "The stop value is excluded."
+    ],
+    [
+     "What does break do?",
+     [
+      "Skips one round",
+      "Stops the loop",
+      "Restarts it",
+      "Exits Python"
+     ],
+     1,
+     "break leaves the loop."
+    ],
+    [
+     "When does a while loop stop?",
+     [
+      "After 10 rounds",
+      "When its condition is False",
+      "Never",
+      "After one round"
+     ],
+     1,
+     "The condition is checked before each round."
+    ]
+   ]
+  },
+  {
+   "day": 10,
+   "slug": "lists",
+   "title": "Python Lists: Create, Index, Slice, Sort and Loop",
+   "desc": "Learn Python lists: create them, index and slice, add and remove items with append, insert, remove and pop, then sort and loop.",
+   "minutes": 45,
+   "obj": [
+    "Create and index lists",
+    "Add and remove items",
+    "Sort and loop through lists"
+   ],
+   "explain": "<p>A list holds many values in order, written in square brackets: <code>[1, 2, 3]</code>. It is mutable, so you can change it. Indexes start at 0 and slices work like strings.</p><p>Useful methods: <code>append(x)</code> adds to the end, <code>insert(i, x)</code> adds at a position, <code>remove(x)</code> deletes the first x, and <code>pop()</code> removes and returns the last item.</p><p><code>sort()</code> orders the list itself, while <code>sorted(list)</code> gives a new ordered list.</p>",
+   "syntax": "items = [a, b, c]\nitems.append(x)\nitems[0]\nitems[1:3]",
+   "examples": [
+    [
+     "Indexing and slicing",
+     "fruits = ['apple', 'banana', 'cherry']\nprint(fruits[0], fruits[-1])\nprint(fruits[1:])\nprint(len(fruits))"
+    ],
+    [
+     "Changing a list",
+     "nums = [3, 1, 2]\nnums.append(4)\nnums.insert(0, 10)\nnums.remove(1)\nlast = nums.pop()\nprint(nums, last)"
+    ],
+    [
+     "Sorting and looping",
+     "nums = [5, 2, 9]\nnums.sort()\nprint(nums)\nfor n in nums:\n    print(n * 2)\nprint(sorted(nums, reverse=True))"
+    ]
+   ],
+   "mistakes": [
+    "Using an index that is too large (IndexError)",
+    "Thinking <code>sort()</code> returns a list; it returns None"
+   ],
+   "exercise": "Make a list of five numbers, add one more, remove the smallest and print the result.",
+   "quiz": [
+    [
+     "What is [10, 20, 30][-1]?",
+     [
+      "10",
+      "30",
+      "20",
+      "Error"
+     ],
+     1,
+     "-1 is the last item."
+    ],
+    [
+     "Which method adds an item to the end?",
+     [
+      "append()",
+      "insert()",
+      "add()",
+      "push()"
+     ],
+     0,
+     "append() adds at the end."
+    ],
+    [
+     "What does nums.sort() return?",
+     [
+      "The sorted list",
+      "None",
+      "A copy",
+      "The first item"
+     ],
+     1,
+     "sort() changes the list in place and returns None."
+    ]
+   ]
+  },
+  {
+   "day": 11,
+   "slug": "tuples-and-sets",
+   "title": "Python Tuples and Sets: Immutability and Unique Values",
+   "desc": "Understand Python tuples (immutable) and sets (unique items), plus set operations like union and intersection.",
+   "minutes": 45,
+   "obj": [
+    "Create tuples and unpack them",
+    "Create sets with unique items",
+    "Use set operations"
+   ],
+   "explain": "<p>A tuple is like a list that cannot be changed, written with round brackets: <code>(3, 4)</code>. Use it for fixed groups of values. You can unpack it: <code>x, y = point</code>.</p><p>A set stores unique values with no order, written with curly braces: <code>{1, 2, 3}</code>. Duplicates are removed automatically.</p><p>Sets support maths-style operations: <code>a | b</code> (union), <code>a &amp; b</code> (common items) and <code>a - b</code> (in a but not in b).</p>",
+   "syntax": "t = (1, 2)\ns = {1, 2, 3}\na | b   a & b   a - b",
+   "examples": [
+    [
+     "Tuples",
+     "point = (3, 4)\nx, y = point\nprint(x, y)\nprint(len(point))"
+    ],
+    [
+     "Sets remove duplicates",
+     "tags = {'python', 'code', 'python'}\nprint(sorted(tags))\ntags.add('web')\nprint('code' in tags)"
+    ],
+    [
+     "Set operations",
+     "a = {1, 2, 3}\nb = {3, 4}\nprint(a | b)\nprint(a & b)\nprint(a - b)"
+    ]
+   ],
+   "mistakes": [
+    "Trying to change a tuple item (TypeError)",
+    "Writing <code>{}</code> for an empty set; that makes a dictionary, use <code>set()</code>"
+   ],
+   "exercise": "Remove the duplicates from [1, 2, 2, 3, 3, 3] using a set.",
+   "quiz": [
+    [
+     "Which collection cannot be changed after creation?",
+     [
+      "list",
+      "set",
+      "tuple",
+      "dict"
+     ],
+     2,
+     "Tuples are immutable."
+    ],
+    [
+     "What is len({1, 1, 2})?",
+     [
+      "3",
+      "2",
+      "1",
+      "Error"
+     ],
+     1,
+     "The duplicate 1 is removed."
+    ],
+    [
+     "How do you create an empty set?",
+     [
+      "{}",
+      "set()",
+      "[]",
+      "()"
+     ],
+     1,
+     "{} creates an empty dictionary."
+    ]
+   ]
+  },
+  {
+   "day": 12,
+   "slug": "dictionaries",
+   "title": "Python Dictionaries: Key-Value Pairs for Beginners",
+   "desc": "Learn Python dictionaries: create key-value pairs, read, update and delete values, and use keys(), values() and items().",
+   "minutes": 45,
+   "obj": [
+    "Create dictionaries",
+    "Read, update and delete values",
+    "Loop with keys, values and items"
+   ],
+   "explain": "<p>A dictionary stores data as key-value pairs, like a contact book: <code>{'name': 'Asha', 'age': 25}</code>. You look up a value by its key: <code>person['name']</code>.</p><p>Add or change with <code>person['city'] = 'Delhi'</code>. Delete with <code>del person['age']</code>. <code>get(key, default)</code> reads safely without an error when the key is missing.</p><p><code>keys()</code>, <code>values()</code> and <code>items()</code> give the keys, values and pairs, which you can loop over.</p>",
+   "syntax": "d = {key: value}\nd[key]\nd.get(key, default)",
+   "examples": [
+    [
+     "Reading values",
+     "person = {'name': 'Asha', 'age': 25}\nprint(person['name'])\nprint(person.get('city', 'unknown'))"
+    ],
+    [
+     "Updating and deleting",
+     "person = {'name': 'Asha'}\nperson['age'] = 25\nperson['name'] = 'Asha K'\ndel person['age']\nprint(person)"
+    ],
+    [
+     "keys, values, items",
+     "stock = {'apple': 5, 'pear': 2}\nprint(list(stock.keys()))\nprint(list(stock.values()))\nfor item, qty in stock.items():\n    print(item, qty)"
+    ]
+   ],
+   "mistakes": [
+    "Reading a missing key with <code>d['x']</code> raises KeyError; use <code>get()</code>",
+    "Using the same key twice: the last value wins"
+   ],
+   "exercise": "Make a dictionary of three countries and their capitals and print each pair.",
+   "quiz": [
+    [
+     "How do you read key 'a' safely?",
+     [
+      "d.get('a')",
+      "d('a')",
+      "d.a",
+      "d.read('a')"
+     ],
+     0,
+     "get() does not fail on a missing key."
+    ],
+    [
+     "What does d.items() give?",
+     [
+      "Only keys",
+      "Only values",
+      "Key-value pairs",
+      "The size"
+     ],
+     2,
+     "items() returns pairs."
+    ],
+    [
+     "What happens when you assign to an existing key?",
+     [
+      "Error",
+      "A second key is added",
+      "The value is replaced",
+      "Nothing"
+     ],
+     2,
+     "Keys are unique, so the value is replaced."
+    ]
+   ]
+  },
+  {
+   "day": 13,
+   "slug": "nested-data-structures",
+   "title": "Nested Data Structures: Lists and Dictionaries Together",
+   "desc": "Learn nested lists and dictionaries in Python: lists of dictionaries, 2D lists, nested dictionaries and how to loop through them.",
+   "minutes": 45,
+   "obj": [
+    "Build lists of dictionaries",
+    "Use nested lists",
+    "Read nested dictionaries",
+    "Loop through nested data"
+   ],
+   "explain": "<p>Real data is often nested: a list of dictionaries (many records), a list of lists (a grid), or a dictionary inside a dictionary.</p><p>Read step by step, one index or key at a time: <code>grid[1][2]</code> means row 1, then column 2. <code>company['team']['lead']</code> means the 'team' dictionary, then its 'lead'.</p><p>Use a <code>for</code> loop for the outer structure and, if needed, another loop inside it.</p>",
+   "syntax": "records[0]['name']\ngrid[row][col]\nd['a']['b']",
+   "examples": [
+    [
+     "List of dictionaries",
+     "students = [\n    {'name': 'Asha', 'marks': 80},\n    {'name': 'Ravi', 'marks': 65},\n]\nfor s in students:\n    print(s['name'], s['marks'])"
+    ],
+    [
+     "Nested lists",
+     "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])\nfor row in grid:\n    print(sum(row))"
+    ],
+    [
+     "Nested dictionaries",
+     "company = {'team': {'lead': 'Meera', 'size': 4}}\nprint(company['team']['lead'])\ncompany['team']['size'] += 1\nprint(company)"
+    ]
+   ],
+   "mistakes": [
+    "Mixing the order of indexes (<code>grid[col][row]</code>)",
+    "Forgetting that each level needs its own <code>[...]</code>"
+   ],
+   "exercise": "From the students list, print the name of the student with the highest marks.",
+   "quiz": [
+    [
+     "For grid = [[1, 2], [3, 4]], grid[1][0] is?",
+     [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     2,
+     "Row 1, column 0 is 3."
+    ],
+    [
+     "How do you read city from d = {'u': {'city': 'Pune'}}?",
+     [
+      "d['u']['city']",
+      "d['city']['u']",
+      "d['u.city']",
+      "d[u][city]"
+     ],
+     0,
+     "Go one key at a time."
+    ],
+    [
+     "A list of dictionaries is useful for?",
+     [
+      "Storing many records",
+      "Only numbers",
+      "Only text",
+      "Nothing"
+     ],
+     0,
+     "Each dictionary can be one record."
+    ]
+   ]
+  },
+  {
+   "day": 14,
+   "slug": "week-2-revision",
+   "title": "Week 2 Revision: Control Flow and Data Structures Review",
+   "desc": "Review Python conditionals, loops, lists, tuples, sets, dictionaries and nested data, then build a student grade manager.",
+   "minutes": 45,
+   "obj": [
+    "Review Days 8 to 13",
+    "Combine loops, dictionaries and conditions",
+    "Build a student grade manager"
+   ],
+   "explain": "<p>This week: <code>if/elif/else</code> (Day 8), loops (Day 9), lists (Day 10), tuples and sets (Day 11), dictionaries (Day 12) and nested data (Day 13).</p><p>The mini-project, Student Grade Manager, stores marks in a dictionary of lists, calculates averages with a loop and assigns grades with <code>if/elif/else</code>.</p>",
+   "syntax": "for name, marks in grades.items():\n    avg = sum(marks) / len(marks)",
+   "examples": [
+    [
+     "Mini-project: Student Grade Manager",
+     "grades = {'Asha': [80, 90], 'Ravi': [60, 70, 65]}\nfor name, marks in grades.items():\n    avg = sum(marks) / len(marks)\n    if avg >= 75:\n        grade = 'A'\n    elif avg >= 60:\n        grade = 'B'\n    else:\n        grade = 'C'\n    print(f'{name}: {avg:.1f} -> {grade}')"
+    ],
+    [
+     "Adding a student",
+     "grades = {'Asha': [80, 90]}\ngrades['Meena'] = [95]\nprint(len(grades), 'students')\nprint(sorted(grades))"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting to divide by <code>len(marks)</code> when averaging",
+    "Changing a dictionary while looping over it"
+   ],
+   "exercise": "Add a rule: grade 'D' below 40, and print the class average of all students.",
+   "quiz": [
+    [
+     "range(3) gives?",
+     [
+      "1, 2, 3",
+      "0, 1, 2",
+      "0, 1, 2, 3",
+      "3"
+     ],
+     1,
+     "It starts at 0 and stops before 3."
+    ],
+    [
+     "Which loop suits a known number of repeats?",
+     [
+      "for",
+      "while True",
+      "if",
+      "else"
+     ],
+     0,
+     "for with range() repeats a set number of times."
+    ],
+    [
+     "What is len({'a': 1, 'b': 2})?",
+     [
+      "1",
+      "2",
+      "3",
+      "Error"
+     ],
+     1,
+     "Two keys."
+    ],
+    [
+     "Tuples are...",
+     [
+      "mutable",
+      "immutable",
+      "unordered",
+      "always empty"
+     ],
+     1,
+     "They cannot be changed."
+    ],
+    [
+     "What does elif mean?",
+     [
+      "else if",
+      "end if",
+      "error if",
+      "else"
+     ],
+     0,
+     "It checks another condition."
+    ]
+   ]
+  },
+  {
+   "day": 15,
+   "slug": "functions",
+   "title": "Python Functions: def, Parameters and return",
+   "desc": "Learn how to define and call Python functions with parameters and return values, with simple runnable examples.",
+   "minutes": 45,
+   "obj": [
+    "Define functions with def",
+    "Call functions",
+    "Use parameters and return values"
+   ],
+   "explain": "<p>A function is a named block of code you can reuse. Define it with <code>def</code>, then call it by name with brackets.</p><p>Parameters are the names in the definition (<code>name</code>); arguments are the actual values you pass in (<code>'Asha'</code>). <code>return</code> sends a value back to the caller and ends the function.</p><p>A function without <code>return</code> gives back <code>None</code>.</p>",
+   "syntax": "def name(parameter):\n    return value",
+   "examples": [
+    [
+     "A simple function",
+     "def greet(name):\n    print('Hello,', name)\n\ngreet('Asha')\ngreet('Ravi')"
+    ],
+    [
+     "Returning a value",
+     "def add(a, b):\n    return a + b\n\ntotal = add(2, 3)\nprint(total)"
+    ],
+    [
+     "return vs print",
+     "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(4), is_even(7))\nresult = print('hi')\nprint(result)"
+    ]
+   ],
+   "mistakes": [
+    "Writing <code>greet</code> without brackets, which does not call it",
+    "Using <code>print</code> instead of <code>return</code>, so the value cannot be reused"
+   ],
+   "exercise": "Write `square(n)` that returns n times n, then print square(7).",
+   "quiz": [
+    [
+     "Which keyword defines a function?",
+     [
+      "func",
+      "def",
+      "function",
+      "define"
+     ],
+     1,
+     "Python uses def."
+    ],
+    [
+     "What does return do?",
+     [
+      "Prints a value",
+      "Sends a value back and ends the function",
+      "Starts a loop",
+      "Imports a file"
+     ],
+     1,
+     "return gives a value to the caller."
+    ],
+    [
+     "What does a function without return give back?",
+     [
+      "0",
+      "None",
+      "An empty string",
+      "An error"
+     ],
+     1,
+     "The default is None."
+    ]
+   ]
+  },
+  {
+   "day": 16,
+   "slug": "function-arguments",
+   "title": "Python Function Arguments: Keyword, Default, *args and **kwargs",
+   "desc": "Learn positional, keyword and default arguments in Python, plus *args and **kwargs for flexible functions.",
+   "minutes": 45,
+   "obj": [
+    "Pass positional and keyword arguments",
+    "Set default values",
+    "Use *args and **kwargs"
+   ],
+   "explain": "<p>Positional arguments are matched by order. Keyword arguments name the parameter, so order does not matter: <code>intro(age=30, name='Ravi')</code>.</p><p>A default value makes a parameter optional: <code>def power(base, exp=2)</code>. Parameters with defaults go after those without.</p><p><code>*args</code> collects extra positional values into a tuple. <code>**kwargs</code> collects extra keyword values into a dictionary.</p>",
+   "syntax": "def f(a, b=2, *args, **kwargs):\n    ...",
+   "examples": [
+    [
+     "Positional and keyword",
+     "def intro(name, age):\n    print(name, age)\n\nintro('Asha', 25)\nintro(age=30, name='Ravi')"
+    ],
+    [
+     "Default arguments",
+     "def power(base, exp=2):\n    return base ** exp\n\nprint(power(5))\nprint(power(2, 10))"
+    ],
+    [
+     "*args and **kwargs",
+     "def total(*nums):\n    return sum(nums)\n\ndef show(**info):\n    for k, v in info.items():\n        print(k, v)\n\nprint(total(1, 2, 3))\nshow(city='Delhi', year=2026)"
+    ]
+   ],
+   "mistakes": [
+    "Putting a parameter with a default before one without",
+    "Using a list as a default value: it is shared between calls"
+   ],
+   "exercise": "Write `average(*nums)` that returns the average of any number of values.",
+   "quiz": [
+    [
+     "What does def f(a, b=2) mean?",
+     [
+      "b is required",
+      "b defaults to 2",
+      "a defaults to 2",
+      "Error"
+     ],
+     1,
+     "b is optional."
+    ],
+    [
+     "What does *args collect?",
+     [
+      "Keyword arguments",
+      "Extra positional arguments",
+      "One value",
+      "A dictionary"
+     ],
+     1,
+     "They arrive as a tuple."
+    ],
+    [
+     "Which call uses keyword arguments?",
+     [
+      "f(1, 2)",
+      "f(a=1, b=2)",
+      "f[1, 2]",
+      "f{1, 2}"
+     ],
+     1,
+     "Each value is named."
+    ]
+   ]
+  },
+  {
+   "day": 17,
+   "slug": "scope-and-lambda",
+   "title": "Python Scope and Lambda: Local, Global and Anonymous Functions",
+   "desc": "Understand local and global variable scope in Python and learn lambda functions with sorted() and map().",
+   "minutes": 45,
+   "obj": [
+    "Explain local and global scope",
+    "Use the global keyword carefully",
+    "Write lambda functions"
+   ],
+   "explain": "<p>Scope is where a name can be used. A variable created inside a function is local: it exists only while the function runs. A variable outside is global.</p><p>A function can read a global variable, but to change it you must write <code>global name</code>. It is usually better to pass values in and return results.</p><p>A <code>lambda</code> is a tiny one-line function without a name: <code>lambda n: n * 2</code>. It is handy for <code>sorted(key=...)</code> and <code>map()</code>.</p>",
+   "syntax": "lambda parameters: expression",
+   "examples": [
+    [
+     "Local vs global",
+     "x = 'global'\ndef show():\n    x = 'local'\n    print(x)\nshow()\nprint(x)"
+    ],
+    [
+     "Changing a global",
+     "counter = 0\ndef add_one():\n    global counter\n    counter += 1\nadd_one()\nprint(counter)"
+    ],
+    [
+     "Lambda",
+     "double = lambda n: n * 2\nprint(double(4))\nnames = ['bob', 'Al', 'christine']\nprint(sorted(names, key=lambda s: len(s)))\nprint(list(map(lambda n: n + 1, [1, 2, 3])))"
+    ]
+   ],
+   "mistakes": [
+    "Expecting a local variable to exist after the function ends",
+    "Overusing <code>global</code>, which makes code hard to follow"
+   ],
+   "exercise": "Use a lambda with sorted() to sort ['pear', 'fig', 'banana'] by their last letter.",
+   "quiz": [
+    [
+     "A variable created inside a function is...",
+     [
+      "global",
+      "local",
+      "permanent",
+      "a constant"
+     ],
+     1,
+     "It disappears when the function ends."
+    ],
+    [
+     "Which keyword lets a function change a global variable?",
+     [
+      "global",
+      "outer",
+      "static",
+      "let"
+     ],
+     0,
+     "Declare it with global."
+    ],
+    [
+     "lambda x: x + 1 is...",
+     [
+      "a class",
+      "a small anonymous function",
+      "a loop",
+      "a list"
+     ],
+     1,
+     "It is a one-line function."
+    ]
+   ]
+  },
+  {
+   "day": 18,
+   "slug": "comprehensions",
+   "title": "Python Comprehensions: List and Dictionary Comprehensions",
+   "desc": "Learn Python list and dictionary comprehensions, including conditions, as a short way to build collections.",
+   "minutes": 45,
+   "obj": [
+    "Write list comprehensions",
+    "Filter with conditions",
+    "Write dictionary comprehensions"
+   ],
+   "explain": "<p>A list comprehension builds a list in one line: <code>[n * n for n in range(1, 6)]</code>. Read it as: for each n in the range, take n times n.</p><p>Add <code>if</code> at the end to filter: <code>[n for n in nums if n % 2 == 0]</code>.</p><p>A dictionary comprehension builds a dictionary: <code>{n: n * n for n in range(1, 4)}</code>. If a comprehension becomes hard to read, use a normal loop.</p>",
+   "syntax": "[expr for x in items if condition]\n{k: v for x in items}",
+   "examples": [
+    [
+     "List comprehension",
+     "squares = [n * n for n in range(1, 6)]\nprint(squares)"
+    ],
+    [
+     "With a condition",
+     "evens = [n for n in range(10) if n % 2 == 0]\nwords = ['hi', 'python', 'go']\nprint(evens, [w.upper() for w in words if len(w) > 2])"
+    ],
+    [
+     "Dictionary comprehension",
+     "squares = {n: n * n for n in range(1, 4)}\nprint(squares)\nprint({w: len(w) for w in ['a', 'bb']})"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting that the <code>if</code> comes at the end",
+    "Making comprehensions too long to read"
+   ],
+   "exercise": "Build a list of the lengths of the words in ['sun', 'moon', 'star'] using a comprehension.",
+   "quiz": [
+    [
+     "[n * 2 for n in range(3)] gives?",
+     [
+      "[0, 2, 4]",
+      "[2, 4, 6]",
+      "[0, 1, 2]",
+      "[1, 2]"
+     ],
+     0,
+     "n is 0, 1, 2, doubled."
+    ],
+    [
+     "Which keeps only even numbers?",
+     [
+      "[n for n in nums if n % 2 == 0]",
+      "[n if even]",
+      "[even n]",
+      "{n for even}"
+     ],
+     0,
+     "Put the condition at the end."
+    ],
+    [
+     "What does {k: len(k) for k in ['a', 'bb']} give?",
+     [
+      "{'a': 1, 'bb': 2}",
+      "['a', 'bb']",
+      "{1, 2}",
+      "Error"
+     ],
+     0,
+     "Each word maps to its length."
+    ]
+   ]
+  },
+  {
+   "day": 19,
+   "slug": "file-handling",
+   "title": "Python File Handling: Read, Write and Append Files",
+   "desc": "Learn Python file handling: open files, read, write and append with the with statement, and work with file paths.",
+   "minutes": 45,
+   "obj": [
+    "Open files with with",
+    "Read and write text",
+    "Append to a file",
+    "Use pathlib for paths"
+   ],
+   "explain": "<p>Use <code>open(name, mode)</code> to work with files. Modes: <code>'r'</code> read (default), <code>'w'</code> write (erases old content), <code>'a'</code> append (adds to the end).</p><p>Always use <code>with open(...) as f:</code>; it closes the file for you. <code>f.read()</code> returns everything, and looping over <code>f</code> gives one line at a time.</p><p>In this browser runner, files live in temporary memory and disappear when you refresh. On your own computer the same code saves real files. <code>pathlib.Path</code> makes paths easy to build.</p>",
+   "syntax": "with open('file.txt', 'w') as f:\n    f.write('text')",
+   "examples": [
+    [
+     "Writing a file",
+     "with open('notes.txt', 'w') as f:\n    f.write('Line 1\\n')\n    f.write('Line 2\\n')\nprint('saved')"
+    ],
+    [
+     "Appending and reading",
+     "with open('notes.txt', 'w') as f:\n    f.write('Line 1\\n')\nwith open('notes.txt', 'a') as f:\n    f.write('Line 2\\n')\nwith open('notes.txt') as f:\n    print(f.read())"
+    ],
+    [
+     "Reading line by line",
+     "from pathlib import Path\nPath('data.txt').write_text('a\\nb\\nc')\nwith open('data.txt') as f:\n    for line in f:\n        print(line.strip())"
+    ]
+   ],
+   "mistakes": [
+    "Using <code>'w'</code> when you meant <code>'a'</code>, which erases the file",
+    "Forgetting <code>\\n</code>, so all lines join together"
+   ],
+   "exercise": "Write three names to a file, then read the file and print how many lines it has.",
+   "quiz": [
+    [
+     "Which mode adds to the end of a file?",
+     [
+      "'r'",
+      "'w'",
+      "'a'",
+      "'x'"
+     ],
+     2,
+     "'a' means append."
+    ],
+    [
+     "Why use with open(...)?",
+     [
+      "It closes the file automatically",
+      "It makes files faster",
+      "It encrypts the file",
+      "It is needed for print"
+     ],
+     0,
+     "with closes the file even after errors."
+    ],
+    [
+     "What does mode 'w' do to an existing file?",
+     [
+      "Appends",
+      "Erases and rewrites it",
+      "Only reads it",
+      "Locks it"
+     ],
+     1,
+     "Old content is replaced."
+    ]
+   ]
+  },
+  {
+   "day": 20,
+   "slug": "exception-handling",
+   "title": "Python Exception Handling: try, except, else, finally and raise",
+   "desc": "Learn Python exception handling with try, except, else, finally, raise and how to create custom exceptions.",
+   "minutes": 45,
+   "obj": [
+    "Catch errors with try/except",
+    "Use else and finally",
+    "Raise your own errors",
+    "Create a custom exception"
+   ],
+   "explain": "<p>An exception is an error that happens while the program runs. Instead of crashing, wrap risky code in <code>try</code> and handle the problem in <code>except</code>.</p><p><code>else</code> runs only if no error happened. <code>finally</code> always runs, for example to clean up. <code>raise</code> creates an error on purpose, which is useful for invalid data.</p><p>A custom exception is a class that inherits from <code>Exception</code>.</p>",
+   "syntax": "try:\n    ...\nexcept ValueError:\n    ...\nelse:\n    ...\nfinally:\n    ...",
+   "examples": [
+    [
+     "try / except",
+     "try:\n    n = int('abc')\nexcept ValueError:\n    print('Not a number')"
+    ],
+    [
+     "else and finally",
+     "def divide(a, b):\n    try:\n        r = a / b\n    except ZeroDivisionError:\n        print('Cannot divide by zero')\n    else:\n        print('Result', r)\n    finally:\n        print('Done')\n\ndivide(6, 3)\ndivide(1, 0)"
+    ],
+    [
+     "raise and custom errors",
+     "class NegativeError(Exception):\n    pass\n\ndef check(n):\n    if n < 0:\n        raise NegativeError('n must be >= 0')\n    return n ** 0.5\n\ntry:\n    check(-1)\nexcept NegativeError as e:\n    print('Error:', e)"
+    ]
+   ],
+   "mistakes": [
+    "Using a bare <code>except:</code> that hides every bug",
+    "Putting too much code inside <code>try</code>"
+   ],
+   "exercise": "Write `safe_int(text)` that returns the number, or 0 if the text is not a number.",
+   "quiz": [
+    [
+     "Which block runs only when there is no error?",
+     [
+      "else",
+      "finally",
+      "except",
+      "try"
+     ],
+     0,
+     "else follows a successful try."
+    ],
+    [
+     "Which block always runs?",
+     [
+      "else",
+      "finally",
+      "except",
+      "raise"
+     ],
+     1,
+     "finally runs either way."
+    ],
+    [
+     "What does raise do?",
+     [
+      "Catches an error",
+      "Creates an error on purpose",
+      "Ignores errors",
+      "Ends a loop"
+     ],
+     1,
+     "It triggers an exception."
+    ]
+   ]
+  },
+  {
+   "day": 21,
+   "slug": "week-3-revision",
+   "title": "Week 3 Revision: Functions and Practical Python Review",
+   "desc": "Review Python functions, arguments, scope, lambda, comprehensions, files and exceptions, then build a personal notes app.",
+   "minutes": 45,
+   "obj": [
+    "Review Days 15 to 20",
+    "Combine functions, files and exceptions",
+    "Build a notes application"
+   ],
+   "explain": "<p>This week: functions (Day 15), arguments (Day 16), scope and lambda (Day 17), comprehensions (Day 18), files (Day 19) and exceptions (Day 20).</p><p>The mini-project, Personal Notes, keeps notes in a list, shows them numbered, and saves them to a file.</p>",
+   "syntax": "def add_note(text):\n    notes.append(text)",
+   "examples": [
+    [
+     "Mini-project: Personal Notes",
+     "notes = []\n\ndef add_note(text):\n    notes.append(text)\n\ndef show_notes():\n    for i, note in enumerate(notes, start=1):\n        print(f'{i}. {note}')\n\nadd_note('Buy milk')\nadd_note('Study Python')\nshow_notes()"
+    ],
+    [
+     "Saving notes to a file",
+     "notes = ['Buy milk', 'Study Python']\nwith open('notes.txt', 'w') as f:\n    f.write('\\n'.join(notes))\nwith open('notes.txt') as f:\n    print(f.read().splitlines())"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting to save after changing the list",
+    "Not handling a missing file with try/except"
+   ],
+   "exercise": "Add `delete_note(number)` that removes a note and handles a wrong number safely.",
+   "quiz": [
+    [
+     "What does print(double(3)) show if double returns n * 2?",
+     [
+      "3",
+      "6",
+      "None",
+      "Error"
+     ],
+     1,
+     "The function returns 6."
+    ],
+    [
+     "Which statement handles a ValueError?",
+     [
+      "try/except ValueError",
+      "if/else",
+      "raise",
+      "with"
+     ],
+     0,
+     "except catches it."
+    ],
+    [
+     "What does with open(...) guarantee?",
+     [
+      "The file is closed",
+      "Faster code",
+      "Encryption",
+      "A copy"
+     ],
+     0,
+     "It closes automatically."
+    ],
+    [
+     "What is [n for n in range(4)]?",
+     [
+      "[0, 1, 2, 3]",
+      "[1, 2, 3, 4]",
+      "[0, 1, 2]",
+      "[4]"
+     ],
+     0,
+     "range(4) is 0 to 3."
+    ],
+    [
+     "Lambdas are useful for...",
+     [
+      "short one-line functions",
+      "files",
+      "classes",
+      "loops"
+     ],
+     0,
+     "They are small anonymous functions."
+    ]
+   ]
+  },
+  {
+   "day": 22,
+   "slug": "modules-and-packages",
+   "title": "Python Modules and Packages: import, Standard Library and __name__",
+   "desc": "Learn Python modules and packages: import, create your own module, use the standard library and the __name__ == '__main__' check.",
+   "minutes": 45,
+   "obj": [
+    "Import modules",
+    "Create your own module",
+    "Explain __name__ and __main__",
+    "Understand pip packages"
+   ],
+   "explain": "<p>A module is a Python file with code you can reuse. <code>import math</code> makes it available as <code>math.sqrt(16)</code>. <code>from random import randint</code> imports one name.</p><p>The standard library comes with Python (math, random, datetime, json and more). Third-party packages are installed on your computer with <code>pip install name</code>, for example <code>pip install requests</code>. In this browser runner only the standard library and some pure-Python packages work.</p><p>When a file runs directly, <code>__name__</code> is <code>'__main__'</code>. When it is imported, <code>__name__</code> is the module name, so <code>if __name__ == '__main__':</code> runs code only when the file is run directly.</p>",
+   "syntax": "import module\nfrom module import name\nif __name__ == '__main__':",
+   "examples": [
+    [
+     "Importing",
+     "import math\nprint(math.sqrt(16), math.pi)\nfrom random import randint\nprint(type(randint(1, 6)))"
+    ],
+    [
+     "Creating a module",
+     "with open('helpers.py', 'w') as f:\n    f.write('def double(n):\\n    return n * 2\\n')\nimport helpers\nprint(helpers.double(4))"
+    ],
+    [
+     "__name__",
+     "print(__name__)\nif __name__ == '__main__':\n    print('Running as a script')"
+    ]
+   ],
+   "mistakes": [
+    "Naming your file the same as a standard module (like <code>random.py</code>)",
+    "Forgetting to install a third-party package before importing it"
+   ],
+   "exercise": "Import `math` and print the area of a circle with radius 3 using `math.pi`.",
+   "quiz": [
+    [
+     "What does import math do?",
+     [
+      "Deletes math",
+      "Makes the math module available",
+      "Prints math",
+      "Installs it"
+     ],
+     1,
+     "It loads the module for use."
+    ],
+    [
+     "When is __name__ == '__main__' true?",
+     [
+      "When the file is run directly",
+      "When imported",
+      "Always",
+      "Never"
+     ],
+     0,
+     "Only for the file being run."
+    ],
+    [
+     "pip install is used to...",
+     [
+      "Add third-party packages",
+      "Run a file",
+      "Format code",
+      "Open files"
+     ],
+     0,
+     "pip downloads packages."
+    ]
+   ]
+  },
+  {
+   "day": 23,
+   "slug": "classes-and-objects",
+   "title": "Python Classes and Objects: OOP for Beginners",
+   "desc": "Learn object-oriented Python: classes, objects, attributes, methods, constructors and self, explained step by step.",
+   "minutes": 45,
+   "obj": [
+    "Define a class",
+    "Create objects",
+    "Use attributes and methods",
+    "Understand __init__ and self"
+   ],
+   "explain": "<p>A class is a blueprint, and an object is a thing built from it. For example, <code>Dog</code> is the class and <code>Dog('Rex')</code> is an object.</p><p><code>__init__</code> is the constructor: it runs when an object is created and sets up its attributes (data). Functions inside a class are methods (actions).</p><p><code>self</code> means the current object. Every method has <code>self</code> as its first parameter, and you use it to reach the object's attributes: <code>self.name</code>.</p>",
+   "syntax": "class Name:\n    def __init__(self, value):\n        self.value = value\n    def method(self):\n        ...",
+   "examples": [
+    [
+     "Your first class",
+     "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        print(self.name, 'says woof')\n\nd = Dog('Rex')\nd.bark()\nprint(d.name)"
+    ],
+    [
+     "Each object has its own data",
+     "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self):\n        self.count += 1\n\nc1 = Counter()\nc2 = Counter()\nc1.add()\nc1.add()\nprint(c1.count, c2.count)"
+    ],
+    [
+     "A method that returns a value",
+     "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nprint(Rectangle(3, 4).area())"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting <code>self</code> in a method definition",
+    "Writing <code>name = name</code> instead of <code>self.name = name</code>"
+   ],
+   "exercise": "Create a `Book` class with a title and author and a method that prints both.",
+   "quiz": [
+    [
+     "What is __init__ for?",
+     [
+      "Setting up a new object",
+      "Deleting an object",
+      "Printing",
+      "Importing"
+     ],
+     0,
+     "It runs when an object is created."
+    ],
+    [
+     "What does self refer to?",
+     [
+      "The class name",
+      "The current object",
+      "A module",
+      "A global variable"
+     ],
+     1,
+     "self is the object itself."
+    ],
+    [
+     "A class is...",
+     [
+      "a blueprint for objects",
+      "a loop",
+      "a file",
+      "a number"
+     ],
+     0,
+     "Objects are built from it."
+    ]
+   ]
+  },
+  {
+   "day": 24,
+   "slug": "oop-concepts",
+   "title": "Python OOP Concepts: Inheritance, Encapsulation and Polymorphism",
+   "desc": "Learn Python inheritance, encapsulation, polymorphism, method overriding and composition with clear beginner examples.",
+   "minutes": 45,
+   "obj": [
+    "Use inheritance",
+    "Protect data with encapsulation",
+    "Understand polymorphism and overriding",
+    "Use composition"
+   ],
+   "explain": "<p>Inheritance: a class can reuse another class, <code>class Cat(Animal)</code>. Overriding means the child redefines a method.</p><p>Polymorphism: different classes can have the same method name, and each behaves in its own way, so one loop can handle them all.</p><p>Encapsulation: keep data inside the object and change it through methods. A leading underscore, <code>_balance</code>, tells readers not to touch it directly.</p><p>Composition: an object holds other objects (a Car has an Engine). Choose it when the relationship is 'has a', not 'is a'.</p>",
+   "syntax": "class Child(Parent):\n    ...\nself._private = value",
+   "examples": [
+    [
+     "Inheritance and polymorphism",
+     "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(self.name, 'makes a sound')\n\nclass Cat(Animal):\n    def speak(self):\n        print(self.name, 'says meow')\n\nfor a in [Animal('Generic'), Cat('Tom')]:\n    a.speak()"
+    ],
+    [
+     "Encapsulation",
+     "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n    def deposit(self, amount):\n        if amount > 0:\n            self._balance += amount\n    def get_balance(self):\n        return self._balance\n\na = Account(100)\na.deposit(50)\nprint(a.get_balance())"
+    ],
+    [
+     "Composition",
+     "class Engine:\n    def start(self):\n        return 'Engine on'\n\nclass Car:\n    def __init__(self):\n        self.engine = Engine()\n    def start(self):\n        return self.engine.start()\n\nprint(Car().start())"
+    ]
+   ],
+   "mistakes": [
+    "Using inheritance when the relationship is not 'is a'",
+    "Changing <code>_private</code> values directly from outside"
+   ],
+   "exercise": "Create a `Dog` class that inherits from `Animal` above and overrides `speak()`.",
+   "quiz": [
+    [
+     "class Cat(Animal) means...",
+     [
+      "Cat inherits from Animal",
+      "Animal inherits from Cat",
+      "Cat deletes Animal",
+      "Cat imports Animal"
+     ],
+     0,
+     "Cat is the child class."
+    ],
+    [
+     "Overriding a method means...",
+     [
+      "redefining it in a subclass",
+      "deleting it",
+      "calling it twice",
+      "renaming it"
+     ],
+     0,
+     "The child provides its own version."
+    ],
+    [
+     "Composition means...",
+     [
+      "an object holds other objects",
+      "a class has no methods",
+      "copying code",
+      "using lambda"
+     ],
+     0,
+     "A Car has an Engine."
+    ]
+   ]
+  },
+  {
+   "day": 25,
+   "slug": "json-and-csv",
+   "title": "Python JSON and CSV: Read and Write Data Files",
+   "desc": "Learn how to read and write JSON and CSV data in Python with json and csv modules, with runnable examples.",
+   "minutes": 45,
+   "obj": [
+    "Convert Python data to JSON and back",
+    "Read and write CSV",
+    "Store data in files"
+   ],
+   "explain": "<p>JSON is a text format for structured data that looks like Python dictionaries and lists. <code>json.dumps(data)</code> turns Python into JSON text (serialization), and <code>json.loads(text)</code> turns it back (deserialization). <code>json.dump</code> and <code>json.load</code> do the same with files.</p><p>CSV is a table as text, one row per line. <code>csv.writer</code> writes rows, and <code>csv.DictReader</code> reads each row as a dictionary using the header names.</p><p>Use JSON for nested data and CSV for simple tables, such as spreadsheet exports.</p>",
+   "syntax": "json.dumps(obj)  json.loads(text)\ncsv.writer(f)  csv.DictReader(f)",
+   "examples": [
+    [
+     "JSON text",
+     "import json\ndata = {'name': 'Asha', 'skills': ['python', 'sql']}\ntext = json.dumps(data)\nprint(text)\nback = json.loads(text)\nprint(back['skills'][0])"
+    ],
+    [
+     "CSV",
+     "import csv, io\nbuf = io.StringIO()\nw = csv.writer(buf)\nw.writerow(['name', 'marks'])\nw.writerow(['Asha', 80])\nprint(buf.getvalue())\nbuf.seek(0)\nfor row in csv.DictReader(buf):\n    print(row['name'], row['marks'])"
+    ],
+    [
+     "JSON in a file",
+     "import json\nwith open('data.json', 'w') as f:\n    json.dump({'count': 3}, f)\nwith open('data.json') as f:\n    print(json.load(f))"
+    ]
+   ],
+   "mistakes": [
+    "Mixing up <code>dumps</code>/<code>loads</code> (text) with <code>dump</code>/<code>load</code> (files)",
+    "Forgetting that CSV values are read as text"
+   ],
+   "exercise": "Save a list of two dictionaries to a JSON file and read it back.",
+   "quiz": [
+    [
+     "json.dumps converts...",
+     [
+      "JSON text to Python",
+      "Python to JSON text",
+      "CSV to JSON",
+      "files to lists"
+     ],
+     1,
+     "dumps = dump to string."
+    ],
+    [
+     "json.loads converts...",
+     [
+      "Python to text",
+      "JSON text to Python",
+      "a file to CSV",
+      "numbers to strings"
+     ],
+     1,
+     "loads = load from string."
+    ],
+    [
+     "csv.DictReader gives each row as...",
+     [
+      "a list",
+      "a dictionary",
+      "a number",
+      "a tuple"
+     ],
+     1,
+     "Keys are the header names."
+    ]
+   ]
+  },
+  {
+   "day": 26,
+   "slug": "debugging-and-clean-code",
+   "title": "Python Debugging: Errors, Tracebacks and Clean Code",
+   "desc": "Learn to read Python tracebacks, fix common errors, debug with print, and write clean code with good names and PEP 8.",
+   "minutes": 45,
+   "obj": [
+    "Recognise common errors",
+    "Read a traceback",
+    "Debug with print",
+    "Follow PEP 8 basics"
+   ],
+   "explain": "<p>Common errors: <code>SyntaxError</code> (wrong grammar), <code>NameError</code> (unknown name), <code>TypeError</code> (wrong type), <code>ValueError</code> (right type, bad value), <code>IndexError</code> (index too large) and <code>KeyError</code> (missing dictionary key).</p><p>A traceback shows where the error happened. Read the last line first: it names the error and gives the reason. The line above it shows where.</p><p>Debugging tips: print values to see what is happening, test small pieces, and change one thing at a time. Clean code: descriptive <code>snake_case</code> names, 4-space indentation, spaces around operators, and short functions (PEP 8).</p>",
+   "syntax": "print(variable)  # debug\n# PEP 8: snake_case, 4 spaces",
+   "examples": [
+    [
+     "Reading a traceback (this one fails on purpose)",
+     "numbers = [1, 2, 3]\nprint(numbers[5])"
+    ],
+    [
+     "Finding a bug",
+     "def average(values):\n    return sum(values) / len(values)\n\ntry:\n    average([])\nexcept ZeroDivisionError as e:\n    print('Bug found:', e)\nprint(average([2, 4]))"
+    ],
+    [
+     "Clean code",
+     "# Hard to read\ndef f(a,b):return a+b\n\n# Clearer (PEP 8)\ndef add_numbers(first, second):\n    return first + second\n\nprint(add_numbers(2, 3))"
+    ]
+   ],
+   "mistakes": [
+    "Ignoring the last line of the traceback",
+    "Changing many things at once while debugging"
+   ],
+   "exercise": "Run `print(1 / 0)`, read the traceback and wrap it so the program prints a friendly message.",
+   "quiz": [
+    [
+     "Where do you start reading a traceback?",
+     [
+      "The last line",
+      "The first line",
+      "The middle",
+      "Nowhere"
+     ],
+     0,
+     "It names the error."
+    ],
+    [
+     "Which error means a name is not defined?",
+     [
+      "TypeError",
+      "NameError",
+      "KeyError",
+      "IndexError"
+     ],
+     1,
+     "NameError."
+    ],
+    [
+     "PEP 8 recommends how many spaces per indent?",
+     [
+      "2",
+      "4",
+      "8",
+      "1"
+     ],
+     1,
+     "Four spaces."
+    ]
+   ]
+  },
+  {
+   "day": 27,
+   "slug": "standard-library",
+   "title": "Python Standard Library: datetime, math, random, pathlib, collections",
+   "desc": "Explore useful Python standard library modules: datetime, math, random, pathlib and collections, with practical examples.",
+   "minutes": 45,
+   "obj": [
+    "Work with dates",
+    "Use math and random",
+    "Build paths with pathlib",
+    "Count items with collections"
+   ],
+   "explain": "<p>Python comes with many ready-made tools. <code>datetime</code> handles dates and times. <code>math</code> has functions like <code>sqrt</code>, <code>ceil</code> and <code>factorial</code>. <code>random</code> makes random choices. <code>pathlib</code> builds file paths. <code>collections.Counter</code> counts items.</p><p>Tip: <code>random.seed(1)</code> makes random results repeatable, which is useful for testing.</p>",
+   "syntax": "from datetime import date\nimport math, random\nfrom collections import Counter",
+   "examples": [
+    [
+     "datetime",
+     "from datetime import date, timedelta\nd = date(2026, 12, 20)\nprint(d.strftime('%d %B %Y'))\nprint(d + timedelta(days=10))"
+    ],
+    [
+     "math and random",
+     "import math, random\nprint(math.ceil(4.2), math.floor(4.8), math.factorial(5))\nrandom.seed(1)\nprint(1 <= random.randint(1, 6) <= 6)"
+    ],
+    [
+     "collections and pathlib",
+     "from collections import Counter\nfrom pathlib import Path\nprint(Counter('banana').most_common(2))\np = Path('docs') / 'a.txt'\nprint(p.name, p.suffix)"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting to import the module first",
+    "Expecting random output to be the same each run"
+   ],
+   "exercise": "Use `Counter` to find the most common letter in 'mississippi'.",
+   "quiz": [
+    [
+     "Which module works with dates?",
+     [
+      "datetime",
+      "calendarx",
+      "time2",
+      "dates"
+     ],
+     0,
+     "datetime."
+    ],
+    [
+     "Counter('aab').most_common(1) gives?",
+     [
+      "[('a', 2)]",
+      "[('b', 1)]",
+      "['a']",
+      "2"
+     ],
+     0,
+     "'a' appears twice."
+    ],
+    [
+     "random.seed(1) is used to...",
+     [
+      "make results repeatable",
+      "delete numbers",
+      "sort",
+      "import"
+     ],
+     0,
+     "The same seed gives the same sequence."
+    ]
+   ]
+  },
+  {
+   "day": 28,
+   "slug": "final-revision",
+   "title": "Final Revision: Python Concepts Review",
+   "desc": "Review all key Python concepts from the 30-day course: basics, data structures, functions, files, errors and classes.",
+   "minutes": 45,
+   "obj": [
+    "Review all four weeks",
+    "Solve mixed practice problems",
+    "Prepare for the final project"
+   ],
+   "explain": "<p>Week 1: variables, types, operators, strings, input. Week 2: conditions, loops, lists, tuples, sets, dictionaries. Week 3: functions, comprehensions, files, exceptions. Week 4: modules, classes, JSON/CSV, debugging and the standard library.</p><p>The best revision is doing: re-run the examples, change them, and try to predict the output before you press Run.</p>",
+   "syntax": "# Pick any lesson and rebuild its example from memory",
+   "examples": [
+    [
+     "Counting words",
+     "def summarize(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n\nprint(summarize('to be or not to be'.split()))"
+    ],
+    [
+     "A small class",
+     "class Stack:\n    def __init__(self):\n        self.items = []\n    def push(self, x):\n        self.items.append(x)\n    def pop(self):\n        return self.items.pop()\n\ns = Stack()\ns.push(1)\ns.push(2)\nprint(s.pop(), s.items)"
+    ]
+   ],
+   "mistakes": [
+    "Reading code instead of running it",
+    "Skipping the exercises"
+   ],
+   "exercise": "Write a function that returns the three largest numbers in a list without changing the list.",
+   "quiz": [
+    [
+     "type(3 / 2) is?",
+     [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     1,
+     "/ gives a float."
+    ],
+    [
+     "Which structure stores unique items?",
+     [
+      "list",
+      "set",
+      "tuple",
+      "string"
+     ],
+     1,
+     "Sets drop duplicates."
+    ],
+    [
+     "d.get('x', 0) returns what if 'x' is missing?",
+     [
+      "Error",
+      "None",
+      "0",
+      "'x'"
+     ],
+     2,
+     "The default is returned."
+    ],
+    [
+     "Which block always runs after try?",
+     [
+      "else",
+      "finally",
+      "except",
+      "raise"
+     ],
+     1,
+     "finally."
+    ],
+    [
+     "What is [1, 2, 3][1:]?",
+     [
+      "[1, 2]",
+      "[2, 3]",
+      "[3]",
+      "[1]"
+     ],
+     1,
+     "From index 1 to the end."
+    ],
+    [
+     "What does __init__ do?",
+     [
+      "Sets up a new object",
+      "Deletes it",
+      "Prints it",
+      "Imports it"
+     ],
+     0,
+     "It is the constructor."
+    ]
+   ]
+  },
+  {
+   "day": 29,
+   "slug": "expense-tracker-project",
+   "title": "Python Project: Build an Expense Tracker",
+   "desc": "Build a Python expense tracker step by step: add expenses, categories, totals, JSON saving, validation and exception handling.",
+   "minutes": 60,
+   "obj": [
+    "Combine functions, dictionaries and lists",
+    "Save and load JSON",
+    "Validate input",
+    "Handle errors"
+   ],
+   "explain": "<p>This final project brings everything together. Plan: (1) store each expense as a dictionary with an amount and a category, (2) keep all expenses in a list, (3) save and load them with JSON, (4) reject bad amounts with <code>raise ValueError</code>, (5) total everything and per category.</p><p>The runnable version uses fixed values so you can see it work. On your computer, replace them with <code>input()</code> calls in a loop (see the second example).</p><p>Checklist: add expenses, list them, categories, total, category summary, JSON persistence, validation, exception handling.</p>",
+   "syntax": "def add_expense(items, amount, category):\n    ...",
+   "examples": [
+    [
+     "Expense tracker (runnable)",
+     "import json\n\nFILE = 'expenses.json'\n\ndef load():\n    try:\n        with open(FILE) as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return []\n\ndef save(items):\n    with open(FILE, 'w') as f:\n        json.dump(items, f)\n\ndef add_expense(items, amount, category):\n    if amount <= 0:\n        raise ValueError('Amount must be positive')\n    items.append({'amount': amount, 'category': category})\n    save(items)\n\ndef summary(items):\n    totals = {}\n    for e in items:\n        totals[e['category']] = totals.get(e['category'], 0) + e['amount']\n    return totals\n\nitems = []\nadd_expense(items, 250, 'food')\nadd_expense(items, 1200, 'travel')\nadd_expense(items, 100, 'food')\ntry:\n    add_expense(items, -5, 'food')\nexcept ValueError as e:\n    print('Rejected:', e)\nprint('Total:', sum(e['amount'] for e in items))\nprint(summary(items))\nprint(len(load()), 'saved')"
+    ],
+    [
+     "Menu version (run on your computer)",
+     "# add the functions from the first example above, then:\nitems = load()\nwhile True:\n    choice = input('1) add  2) summary  3) quit: ')\n    if choice == '1':\n        try:\n            amount = float(input('Amount: '))\n            add_expense(items, amount, input('Category: '))\n        except ValueError as e:\n            print('Invalid:', e)\n    elif choice == '2':\n        print(summary(items))\n    else:\n        break",
+     false
+    ]
+   ],
+   "mistakes": [
+    "Saving only at the end, so a crash loses data",
+    "Not validating that the amount is a number"
+   ],
+   "exercise": "Add a `list_expenses(items)` function that prints each expense on its own numbered line.",
+   "quiz": [
+    [
+     "Why save expenses as JSON?",
+     [
+      "So data survives between runs",
+      "To make code faster",
+      "To avoid functions",
+      "To hide errors"
+     ],
+     0,
+     "Files keep data after the program ends."
+    ],
+    [
+     "Why validate the amount?",
+     [
+      "To reject bad data early",
+      "To slow the program",
+      "To import json",
+      "It is only style"
+     ],
+     0,
+     "Bad data causes bugs later."
+    ],
+    [
+     "Which structure groups totals by category?",
+     [
+      "A dictionary",
+      "A tuple",
+      "A string",
+      "A set"
+     ],
+     0,
+     "Keys are categories."
+    ]
+   ]
+  },
+  {
+   "day": 30,
+   "slug": "final-assessment",
+   "title": "Python Final Assessment and Course Completion",
+   "desc": "Take the final Python assessment, try a coding challenge, review your expense tracker and see what to learn after this 30-day course.",
+   "minutes": 60,
+   "obj": [
+    "Check your Python knowledge",
+    "Solve a coding challenge",
+    "Review your expense tracker",
+    "Plan next steps"
+   ],
+   "explain": "<p>Congratulations on reaching the last day! Finish in three steps: (1) take the knowledge check below, (2) solve the challenge, (3) review your expense tracker from Day 29: does it validate input, handle errors and save data?</p><p>Challenge: given a sentence, print the three most common words. Try it yourself first, then compare with the sample solution.</p><p>Next steps: build your own project, practise on small problems every day, and explore web development (Flask), data analysis (pandas) or automation. When you have completed all 30 lessons, your Progress page shows 100%.</p>",
+   "syntax": "from collections import Counter",
+   "examples": [
+    [
+     "Sample solution to the challenge",
+     "from collections import Counter\ntext = 'the cat and the dog and the bird'\nwords = text.split()\nprint(Counter(words).most_common(3))"
+    ],
+    [
+     "Your own challenge",
+     "# Write a program of your choice below.\n# Ideas: a number guessing game, a to-do list, a unit converter\nprint('Course complete!')"
+    ]
+   ],
+   "mistakes": [
+    "Reading the solution before trying",
+    "Stopping practice after the course ends"
+   ],
+   "exercise": "Write your own mini-project and explain in one sentence what it does.",
+   "quiz": [
+    [
+     "What does len([1, 2, 3]) return?",
+     [
+      "2",
+      "3",
+      "4",
+      "Error"
+     ],
+     1,
+     "Three items."
+    ],
+    [
+     "Which keyword starts a function?",
+     [
+      "def",
+      "func",
+      "fn",
+      "lambda"
+     ],
+     0,
+     "def."
+    ],
+    [
+     "What is {'a': 1}['a']?",
+     [
+      "a",
+      "1",
+      "Error",
+      "None"
+     ],
+     1,
+     "The value for key 'a'."
+    ],
+    [
+     "Which block handles errors?",
+     [
+      "try",
+      "except",
+      "else",
+      "with"
+     ],
+     1,
+     "except."
+    ],
+    [
+     "What does [i for i in range(3)] create?",
+     [
+      "[0, 1, 2]",
+      "[1, 2, 3]",
+      "[3]",
+      "{0, 1, 2}"
+     ],
+     0,
+     "A list from 0 to 2."
+    ]
+   ]
   }
  ]
 }
