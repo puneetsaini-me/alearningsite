@@ -1,4 +1,5 @@
 const base=document.documentElement.dataset.base||'';
+document.querySelector('.nav-toggle')?.addEventListener('click',e=>{const o=document.getElementById('nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 const db=new Promise((res,rej)=>{const r=indexedDB.open('pylearn',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('lessonProgress',{keyPath:'dayNumber'});d.createObjectStore('quizAttempts',{keyPath:'attemptId'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const tx=async(s,m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction(s,m),o=f(t.objectStore(s));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 const all=s=>tx(s,'readonly',o=>o.getAll()),put=(s,v)=>tx(s,'readwrite',o=>o.put(v));
